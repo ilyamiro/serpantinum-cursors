@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "serpantinum.cursors",
+  "name": "@name",
+  "version": "1.0.0",
+  "description": "@description",
+  "authors": ["ilyamiro"],
+  "license": "MIT",
+  "homepage": "https://github.com/ilyamiro/serpantinum-cursors",
+  "tags": ["cursor", "cursors", "mouse", "pointer", "theme"],
+  "api": 1,
+  "icon": "󰇀",
+  "i18n": "i18n",
+  "permissions": ["exec", "network"],
+  "main": "Main.qml",
+  "contributes": {
+    "barModules": [
+      { "id": "cursors", "name": "@name", "icon": "󰇀", "face": "BarCursors.qml" }
+    ],
+    "popups": [
+      { "id": "cursors", "file": "CursorsPopup.qml", "width": 1000, "height": 620 }
+    ],
+    "menuItems": [
+      { "id": "cursors", "name": "@name", "icon": "󰇀", "action": { "popup": "cursors" } }
+    ]
+  }
+}

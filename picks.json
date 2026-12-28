@@ -1,0 +1,809 @@
+[
+ {
+  "id": "bibata",
+  "title": "Bibata",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/Bibata_Cursor",
+  "variants": [
+   {
+    "title": "Modern Ice",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz",
+    "name": "Bibata-Modern-Ice.tar.xz",
+    "within": "",
+    "sha256": "b930543ef9ed0e6ad86fdb265cd342d3769fb6bdfc18c51a4cb234a42bb0473a",
+    "strip": "bibata-modern-ice.png"
+   },
+   {
+    "title": "Modern Classic",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz",
+    "name": "Bibata-Modern-Classic.tar.xz",
+    "within": "",
+    "sha256": "b4e93443e36469279ba76322fee5f804a70d8b81eb0be36e6409ddc6ab5dec75",
+    "strip": "bibata-modern-classic.png"
+   },
+   {
+    "title": "Modern Amber",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Amber.tar.xz",
+    "name": "Bibata-Modern-Amber.tar.xz",
+    "within": "",
+    "sha256": "20f47f1d500b0ade42932401a79d28f855ff6719489b006b84b7737164c56ef6",
+    "strip": "bibata-modern-amber.png"
+   },
+   {
+    "title": "Original Ice",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Ice.tar.xz",
+    "name": "Bibata-Original-Ice.tar.xz",
+    "within": "",
+    "sha256": "5f5a6ca62c903f8e00964d53d2c06225ee7d823cf42665eaeaba8c9b4f57b06a",
+    "strip": "bibata-original-ice.png"
+   },
+   {
+    "title": "Original Classic",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic.tar.xz",
+    "name": "Bibata-Original-Classic.tar.xz",
+    "within": "",
+    "sha256": "ade2aa6c165dbb40c665ac963f2b340663141924a33a8540d7bcb57c111faf27",
+    "strip": "bibata-original-classic.png"
+   },
+   {
+    "title": "Original Amber",
+    "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Amber.tar.xz",
+    "name": "Bibata-Original-Amber.tar.xz",
+    "within": "",
+    "sha256": "f58fa90f45c724c74ed951b5f3137b6315f37e69a410a3c633b59f016e402690",
+    "strip": "bibata-original-amber.png"
+   }
+  ]
+ },
+ {
+  "id": "macos",
+  "title": "macOS",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/apple_cursor",
+  "variants": [
+   {
+    "title": "Black",
+    "url": "https://github.com/ful1e5/apple_cursor/releases/download/v2.0.1/macOS.tar.xz",
+    "name": "macOS.tar.xz",
+    "within": "macOS",
+    "sha256": "c419aa5f0ce91b93fbd61283c7fb88e000eb81fb984fc19aeb55a2f9dea12060",
+    "strip": "macos-black.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/ful1e5/apple_cursor/releases/download/v2.0.1/macOS-White.tar.xz",
+    "name": "macOS-White.tar.xz",
+    "within": "macOS-White",
+    "sha256": "abb18129dec9751bd06b449a117c3258e6bf68143f4bee3d5cea3f3c23f0c612",
+    "strip": "macos-white.png"
+   }
+  ]
+ },
+ {
+  "id": "phinger",
+  "title": "Phinger",
+  "author": "Philipp Schaffrath",
+  "license": "CC-BY-SA-4.0",
+  "page": "https://github.com/phisch/phinger-cursors",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://github.com/phisch/phinger-cursors/releases/download/v2.2/phinger-cursors-variants.tar.bz2",
+    "name": "phinger-cursors-variants.tar.bz2",
+    "within": "phinger-cursors-dark",
+    "sha256": "3c5288c627e1bfaa96f07d0aaf5edd36bf5e18f4619b1bec49bb7bf477656285",
+    "strip": "phinger-dark.png"
+   },
+   {
+    "title": "Light",
+    "url": "https://github.com/phisch/phinger-cursors/releases/download/v2.2/phinger-cursors-variants.tar.bz2",
+    "name": "phinger-cursors-variants.tar.bz2",
+    "within": "phinger-cursors-light",
+    "sha256": "0812f67aa270151ce1f4db3f148ca1855b74033bd466a55e4ebb28948a4fb3a3",
+    "strip": "phinger-light.png"
+   }
+  ]
+ },
+ {
+  "id": "google-dot",
+  "title": "Google Dot",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/Google_Cursor",
+  "variants": [
+   {
+    "title": "Blue",
+    "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Blue.tar.gz",
+    "name": "GoogleDot-Blue.tar.gz",
+    "within": "",
+    "sha256": "f554b52d5c0c06af9525449fc6865449b5d8a7a79cec2f3945565dc647b1fd24",
+    "strip": "google-dot-blue.png"
+   },
+   {
+    "title": "Black",
+    "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Black.tar.gz",
+    "name": "GoogleDot-Black.tar.gz",
+    "within": "",
+    "sha256": "e1168835f32f88172bb4883f99fe32865a44b4b637bb27a3bb5fbd964d081bb9",
+    "strip": "google-dot-black.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-White.tar.gz",
+    "name": "GoogleDot-White.tar.gz",
+    "within": "",
+    "sha256": "82d9f17a7a5a9b329d05b559911b120a9caa01c8b931ab233f4a22cecd831d56",
+    "strip": "google-dot-white.png"
+   },
+   {
+    "title": "Red",
+    "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Red.tar.gz",
+    "name": "GoogleDot-Red.tar.gz",
+    "within": "",
+    "sha256": "4a4b93f0b812cc0048ad2831212a6344724c817d6f8a41ff4a10325689703e4b",
+    "strip": "google-dot-red.png"
+   }
+  ]
+ },
+ {
+  "id": "posy",
+  "title": "Posy",
+  "author": "Michiel de Boer",
+  "license": "CC-BY-NC-4.0",
+  "page": "https://github.com/simtrami/posy-improved-cursor-linux",
+  "variants": [
+   {
+    "title": "White",
+    "url": "https://codeload.github.com/simtrami/posy-improved-cursor-linux/tar.gz/ffef15950490af620fd0f70cc98847880f63d96e",
+    "name": "ffef15950490.tar.gz",
+    "within": "Posy_Cursor",
+    "sha256": "bb2cbc8512241cbc616065d854b154b2f3021ec8e18b3422398d951c85f2ecb7",
+    "strip": "posy-white.png"
+   },
+   {
+    "title": "Black",
+    "url": "https://codeload.github.com/simtrami/posy-improved-cursor-linux/tar.gz/ffef15950490af620fd0f70cc98847880f63d96e",
+    "name": "ffef15950490.tar.gz",
+    "within": "Posy_Cursor_Black",
+    "sha256": "f12fdce36360189c165936700f447f451f4d5516dcffc847b9fcacd1451ec2e8",
+    "strip": "posy-black.png"
+   },
+   {
+    "title": "Mono",
+    "url": "https://codeload.github.com/simtrami/posy-improved-cursor-linux/tar.gz/ffef15950490af620fd0f70cc98847880f63d96e",
+    "name": "ffef15950490.tar.gz",
+    "within": "Posy_Cursor_Mono",
+    "sha256": "14930f5f4a7605480c5054d5a680ea8e6a4362721ba08143e98a85164648bb3c",
+    "strip": "posy-mono.png"
+   },
+   {
+    "title": "Mono black",
+    "url": "https://codeload.github.com/simtrami/posy-improved-cursor-linux/tar.gz/ffef15950490af620fd0f70cc98847880f63d96e",
+    "name": "ffef15950490.tar.gz",
+    "within": "Posy_Cursor_Mono_Black",
+    "sha256": "a2c9beb3ed6124f3221300dc5f9d58797cc7b77b203f07e897597e2bf4d72402",
+    "strip": "posy-mono-black.png"
+   }
+  ]
+ },
+ {
+  "id": "catppuccin",
+  "title": "Catppuccin",
+  "author": "Catppuccin",
+  "license": "GPL-2.0",
+  "page": "https://github.com/catppuccin/cursors",
+  "variants": [
+   {
+    "title": "Mocha mauve",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-mauve-cursors.zip",
+    "name": "catppuccin-mocha-mauve-cursors.zip",
+    "within": "",
+    "sha256": "033d175084a0123194bdb4ba3ab668c0b52cf30ef9a58c8c7514ef780226ab84",
+    "strip": "catppuccin-mocha-mauve.png"
+   },
+   {
+    "title": "Mocha dark",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-dark-cursors.zip",
+    "name": "catppuccin-mocha-dark-cursors.zip",
+    "within": "",
+    "sha256": "bfdeea4959a741272de1bcb09468be5b8d4ab27a8f5286df5bc72d84674ae456",
+    "strip": "catppuccin-mocha-dark.png"
+   },
+   {
+    "title": "Mocha light",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-light-cursors.zip",
+    "name": "catppuccin-mocha-light-cursors.zip",
+    "within": "",
+    "sha256": "db77192401a7034590b99327657151a4cd374516556833586a1509be5fd2eed8",
+    "strip": "catppuccin-mocha-light.png"
+   },
+   {
+    "title": "Mocha blue",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-blue-cursors.zip",
+    "name": "catppuccin-mocha-blue-cursors.zip",
+    "within": "",
+    "sha256": "eec1a5ab585d270fa470b4e1a8d43b2e8853024675e41eab6fb1681f403f95c1",
+    "strip": "catppuccin-mocha-blue.png"
+   },
+   {
+    "title": "Mocha peach",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-peach-cursors.zip",
+    "name": "catppuccin-mocha-peach-cursors.zip",
+    "within": "",
+    "sha256": "a0fe383633fc2c3bbcc4da8c185bcb328c7358526bc40362bd31a49e25f4d296",
+    "strip": "catppuccin-mocha-peach.png"
+   },
+   {
+    "title": "Latte mauve",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-latte-mauve-cursors.zip",
+    "name": "catppuccin-latte-mauve-cursors.zip",
+    "within": "",
+    "sha256": "469b360068b3875cf8f213ac1e2d739a8352d7542cc7206cd339e6e612a67a32",
+    "strip": "catppuccin-latte-mauve.png"
+   },
+   {
+    "title": "Latte light",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-latte-light-cursors.zip",
+    "name": "catppuccin-latte-light-cursors.zip",
+    "within": "",
+    "sha256": "0b68c1e7ca23347da04c3c9e11c03548f6075f8542e144f59a97c6d1dc3a8917",
+    "strip": "catppuccin-latte-light.png"
+   },
+   {
+    "title": "Frappe blue",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-frappe-blue-cursors.zip",
+    "name": "catppuccin-frappe-blue-cursors.zip",
+    "within": "",
+    "sha256": "e907dfb3a4308cfb45dc07166bf77786939a7fec063a0f3b15d51c4676bc52d2",
+    "strip": "catppuccin-frappe-blue.png"
+   },
+   {
+    "title": "Macchiato pink",
+    "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-macchiato-pink-cursors.zip",
+    "name": "catppuccin-macchiato-pink-cursors.zip",
+    "within": "",
+    "sha256": "1882fad626b720ccc285ff686f03bafc2048963eea3f9bff385393e959f7e4a5",
+    "strip": "catppuccin-macchiato-pink.png"
+   }
+  ]
+ },
+ {
+  "id": "rose-pine",
+  "title": "Rosé Pine",
+  "author": "Rosé Pine",
+  "license": "GPL-3.0",
+  "page": "https://github.com/rose-pine/cursor",
+  "variants": [
+   {
+    "title": "Main",
+    "url": "https://github.com/rose-pine/cursor/releases/download/v1.1.0/BreezeX-RosePine-Linux.tar.xz",
+    "name": "BreezeX-RosePine-Linux.tar.xz",
+    "within": "",
+    "sha256": "1b3513599b13a1087deb7786673910face423a00713e4097599a1a9831ed8335",
+    "strip": "rose-pine-main.png"
+   },
+   {
+    "title": "Dawn",
+    "url": "https://github.com/rose-pine/cursor/releases/download/v1.1.0/BreezeX-RosePineDawn-Linux.tar.xz",
+    "name": "BreezeX-RosePineDawn-Linux.tar.xz",
+    "within": "",
+    "sha256": "6432741c032dde8a82b1879db612ce386be1dbb199663af3b872d338f1f3310d",
+    "strip": "rose-pine-dawn.png"
+   }
+  ]
+ },
+ {
+  "id": "dracula",
+  "title": "Dracula",
+  "author": "Dracula Theme",
+  "license": "GPL-3.0",
+  "page": "https://github.com/dracula/gtk",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://github.com/dracula/gtk/releases/download/v4.0.0/Dracula-cursors.tar.xz",
+    "name": "Dracula-cursors.tar.xz",
+    "within": "",
+    "sha256": "d4d0cbace846c82a1d15dcf8c12510550da98c8ad9cb8b42a5249349c4fa7bfd",
+    "strip": "dracula.png"
+   }
+  ]
+ },
+ {
+  "id": "nordzy",
+  "title": "Nordzy",
+  "author": "Guillaume Boehm",
+  "license": "GPL-3.0",
+  "page": "https://github.com/guillaumeboehm/Nordzy-cursors",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors.tar.gz",
+    "name": "Nordzy-cursors.tar.gz",
+    "within": "",
+    "sha256": "8b6444b5ae329d0250565df9447815e4af1c461ca43bff83ab693dec7ea78a2e",
+    "strip": "nordzy-dark.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors-white.tar.gz",
+    "name": "Nordzy-cursors-white.tar.gz",
+    "within": "",
+    "sha256": "140c86b1fcb91bdfcdd936d034017e629f8c2bbc4ba0844f7da0c97586abae1d",
+    "strip": "nordzy-white.png"
+   }
+  ]
+ },
+ {
+  "id": "capitaine",
+  "title": "Capitaine",
+  "author": "Sainnhe Park",
+  "license": "LGPL-3.0",
+  "page": "https://github.com/sainnhe/capitaine-cursors",
+  "variants": [
+   {
+    "title": "Default",
+    "url": "https://github.com/sainnhe/capitaine-cursors/releases/download/r5/Linux.zip",
+    "name": "Linux.zip",
+    "within": "Capitaine Cursors",
+    "sha256": "b2108f015cb4f7de901eae1900c0d36b67c9e85219f85c26c07fbaa67e10d5e3",
+    "strip": "capitaine-default.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/sainnhe/capitaine-cursors/releases/download/r5/Linux.zip",
+    "name": "Linux.zip",
+    "within": "Capitaine Cursors - White",
+    "sha256": "d43f6da4d2da4aaf7d2349c118cbc966136462b9a65731f54ed15f88904a6b14",
+    "strip": "capitaine-white.png"
+   },
+   {
+    "title": "Gruvbox",
+    "url": "https://github.com/sainnhe/capitaine-cursors/releases/download/r5/Linux.zip",
+    "name": "Linux.zip",
+    "within": "Capitaine Cursors (Gruvbox)",
+    "sha256": "63028f279eb21801837107e879be03014cbb693522064c3bfbefed8352522df3",
+    "strip": "capitaine-gruvbox.png"
+   },
+   {
+    "title": "Nord",
+    "url": "https://github.com/sainnhe/capitaine-cursors/releases/download/r5/Linux.zip",
+    "name": "Linux.zip",
+    "within": "Capitaine Cursors (Nord)",
+    "sha256": "a4cbec56b7e41ac7505e89c1969ecaa4810e9cea6a50e7c115543243c50da5ec",
+    "strip": "capitaine-nord.png"
+   },
+   {
+    "title": "Palenight",
+    "url": "https://github.com/sainnhe/capitaine-cursors/releases/download/r5/Linux.zip",
+    "name": "Linux.zip",
+    "within": "Capitaine Cursors (Palenight)",
+    "sha256": "b68a1998b705f8af8f16dbff51edb8ecf62993ab4f160fda93ddd17f624ab418",
+    "strip": "capitaine-palenight.png"
+   }
+  ]
+ },
+ {
+  "id": "breezex",
+  "title": "BreezeX",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/BreezeX_Cursor",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Dark.tar.xz",
+    "name": "BreezeX-Dark.tar.xz",
+    "within": "",
+    "sha256": "e0f5ba26a91be642f05cd441a89b62a34903a8a7f31380186c30f1a7d67af803",
+    "strip": "breezex-dark.png"
+   },
+   {
+    "title": "Black",
+    "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Black.tar.xz",
+    "name": "BreezeX-Black.tar.xz",
+    "within": "",
+    "sha256": "07604f578f6229311eac2fd0709e908539070d0fe51c47c2a08c0a15efed2bb2",
+    "strip": "breezex-black.png"
+   },
+   {
+    "title": "Light",
+    "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Light.tar.xz",
+    "name": "BreezeX-Light.tar.xz",
+    "within": "",
+    "sha256": "fb0131cc3a80afb5be0cbd0c32f1d6d63e590bcbab0254f6af3cf3a6926139e9",
+    "strip": "breezex-light.png"
+   }
+  ]
+ },
+ {
+  "id": "fuchsia",
+  "title": "Fuchsia",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/fuchsia-cursor",
+  "variants": [
+   {
+    "title": "Default",
+    "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia.tar.xz",
+    "name": "Fuchsia.tar.xz",
+    "within": "Fuchsia",
+    "sha256": "8744633ea500b559331ed5378448cecd8c9ced749c7a8781e78043f17db27395",
+    "strip": "fuchsia-default.png"
+   },
+   {
+    "title": "Pop",
+    "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Pop.tar.xz",
+    "name": "Fuchsia-Pop.tar.xz",
+    "within": "",
+    "sha256": "3ebacbc39b8ec02b47a1907625b078be5a24f9b033f8d1b419fd227a7ac11381",
+    "strip": "fuchsia-pop.png"
+   },
+   {
+    "title": "Amber",
+    "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Amber.tar.xz",
+    "name": "Fuchsia-Amber.tar.xz",
+    "within": "",
+    "sha256": "9415ae89fd415815f01d689966767c4c31a3aa8794e435b9157875bb9be06f7c",
+    "strip": "fuchsia-amber.png"
+   },
+   {
+    "title": "Red",
+    "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Red.tar.xz",
+    "name": "Fuchsia-Red.tar.xz",
+    "within": "",
+    "sha256": "156680b0352437350f6e5841a9e56e55202bd4cc59565522cd62d74781305024",
+    "strip": "fuchsia-red.png"
+   }
+  ]
+ },
+ {
+  "id": "notwaita",
+  "title": "Notwaita",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/notwaita-cursor",
+  "variants": [
+   {
+    "title": "Black",
+    "url": "https://github.com/ful1e5/notwaita-cursor/releases/download/v1.0.0-alpha1/Notwaita-Black.tar.xz",
+    "name": "Notwaita-Black.tar.xz",
+    "within": "",
+    "sha256": "449096007e6d80c4d5bd073774896143d3c2ec76cf79ffdee96148100159d0d3",
+    "strip": "notwaita-black.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/ful1e5/notwaita-cursor/releases/download/v1.0.0-alpha1/Notwaita-White.tar.xz",
+    "name": "Notwaita-White.tar.xz",
+    "within": "",
+    "sha256": "385a5466078c3ebaa5fce4ef5aa92fe5af2a0807161da3e4910c2135641b5148",
+    "strip": "notwaita-white.png"
+   },
+   {
+    "title": "Gray",
+    "url": "https://github.com/ful1e5/notwaita-cursor/releases/download/v1.0.0-alpha1/Notwaita-Gray.tar.xz",
+    "name": "Notwaita-Gray.tar.xz",
+    "within": "",
+    "sha256": "8f262732b2d8ce89c25d7fd426e7d4d81159fb0733a7c225d20f0550dbd04abd",
+    "strip": "notwaita-gray.png"
+   }
+  ]
+ },
+ {
+  "id": "xcursor-pro",
+  "title": "XCursor Pro",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/XCursor-pro",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://github.com/ful1e5/XCursor-pro/releases/download/v2.0.2/XCursor-Pro-Dark.tar.xz",
+    "name": "XCursor-Pro-Dark.tar.xz",
+    "within": "",
+    "sha256": "29ceca948a0a0a5960d9971e4d31c712f09a68b030aed618739319450a0b4bab",
+    "strip": "xcursor-pro-dark.png"
+   },
+   {
+    "title": "Light",
+    "url": "https://github.com/ful1e5/XCursor-pro/releases/download/v2.0.2/XCursor-Pro-Light.tar.xz",
+    "name": "XCursor-Pro-Light.tar.xz",
+    "within": "",
+    "sha256": "15a03be701fa0e035e1741abf2e52565b54b2b5d6f7c203085b0666fcd339d37",
+    "strip": "xcursor-pro-light.png"
+   },
+   {
+    "title": "Red",
+    "url": "https://github.com/ful1e5/XCursor-pro/releases/download/v2.0.2/XCursor-Pro-Red.tar.xz",
+    "name": "XCursor-Pro-Red.tar.xz",
+    "within": "",
+    "sha256": "003ec71076250a15eb7c4985f72a2d6fdad0bf911eca7c5b4d305d534f4662ee",
+    "strip": "xcursor-pro-red.png"
+   }
+  ]
+ },
+ {
+  "id": "whitesur",
+  "title": "WhiteSur",
+  "author": "Vince Liuice",
+  "license": "GPL-3.0",
+  "page": "https://github.com/vinceliuice/WhiteSur-cursors",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://codeload.github.com/vinceliuice/WhiteSur-cursors/tar.gz/e190baf618ed95ee217d2fd45589bd309b37672b",
+    "name": "e190baf618ed.tar.gz",
+    "within": "dist",
+    "sha256": "69aeb882d29eb4f137a79216a7e98f0663b64b3b809e7d912fcc7da894528218",
+    "strip": "whitesur.png"
+   }
+  ]
+ },
+ {
+  "id": "vimix",
+  "title": "Vimix",
+  "author": "Vince Liuice",
+  "license": "GPL-3.0",
+  "page": "https://github.com/vinceliuice/Vimix-cursors",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://codeload.github.com/vinceliuice/Vimix-cursors/tar.gz/9bc292f40904e0a33780eda5c5d92eb9a1154e9c",
+    "name": "9bc292f40904.tar.gz",
+    "within": "/dist",
+    "sha256": "02e0fc167209a3f7fc71ef29a8f2f94812ea6a4b56c3ef6e203669d5ccb5f875",
+    "strip": "vimix-dark.png"
+   },
+   {
+    "title": "White",
+    "url": "https://codeload.github.com/vinceliuice/Vimix-cursors/tar.gz/9bc292f40904e0a33780eda5c5d92eb9a1154e9c",
+    "name": "9bc292f40904.tar.gz",
+    "within": "/dist-white",
+    "sha256": "123720bc823d6e8eb21f090c18aeeeb20a85c59cfe2dc2cf5e72a8ca45d69f7b",
+    "strip": "vimix-white.png"
+   }
+  ]
+ },
+ {
+  "id": "layan",
+  "title": "Layan",
+  "author": "Vince Liuice",
+  "license": "GPL-3.0",
+  "page": "https://github.com/vinceliuice/Layan-cursors",
+  "variants": [
+   {
+    "title": "Default",
+    "url": "https://codeload.github.com/vinceliuice/Layan-cursors/tar.gz/b8c46895b64ac52ee538629d274a2787b3c0921e",
+    "name": "b8c46895b64a.tar.gz",
+    "within": "/dist",
+    "sha256": "7c033ac5a4fd332080df4e714f6847043ec3d28660ab7da4b0f564eb1e2c49f9",
+    "strip": "layan-default.png"
+   },
+   {
+    "title": "White",
+    "url": "https://codeload.github.com/vinceliuice/Layan-cursors/tar.gz/b8c46895b64ac52ee538629d274a2787b3c0921e",
+    "name": "b8c46895b64a.tar.gz",
+    "within": "/dist-white",
+    "sha256": "490bc60560414e8d1c01bfbe5269fe79586d13558180f12dc8feb630d3c2b2f1",
+    "strip": "layan-white.png"
+   },
+   {
+    "title": "Border",
+    "url": "https://codeload.github.com/vinceliuice/Layan-cursors/tar.gz/b8c46895b64ac52ee538629d274a2787b3c0921e",
+    "name": "b8c46895b64a.tar.gz",
+    "within": "/dist-border",
+    "sha256": "f6c0b6d290be62bfcd1c9034bebbdbdc8680b7ca49b7d561ace7c2da9d95f703",
+    "strip": "layan-border.png"
+   }
+  ]
+ },
+ {
+  "id": "graphite",
+  "title": "Graphite",
+  "author": "Vince Liuice",
+  "license": "GPL-3.0",
+  "page": "https://github.com/vinceliuice/Graphite-cursors",
+  "variants": [
+   {
+    "title": "Dark",
+    "url": "https://codeload.github.com/vinceliuice/Graphite-cursors/tar.gz/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+    "name": "0249b10b36d3.tar.gz",
+    "within": "/dist-dark",
+    "sha256": "73c6999946b0a1a31be4da32cb127660353efe71ca7b78948d845883b553004d",
+    "strip": "graphite-dark.png"
+   },
+   {
+    "title": "Light",
+    "url": "https://codeload.github.com/vinceliuice/Graphite-cursors/tar.gz/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+    "name": "0249b10b36d3.tar.gz",
+    "within": "/dist-light",
+    "sha256": "c254b55c3850cba5ccb53c7e38e5cb0102f0ace0665022a129c5b232fae1334b",
+    "strip": "graphite-light.png"
+   },
+   {
+    "title": "Dark Nord",
+    "url": "https://codeload.github.com/vinceliuice/Graphite-cursors/tar.gz/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+    "name": "0249b10b36d3.tar.gz",
+    "within": "/dist-dark-nord",
+    "sha256": "75ddc981ab9c9815172f99cc9298bbeeb767fca80dacf1ee46bde325b7d952e3",
+    "strip": "graphite-dark-nord.png"
+   },
+   {
+    "title": "Light Nord",
+    "url": "https://codeload.github.com/vinceliuice/Graphite-cursors/tar.gz/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+    "name": "0249b10b36d3.tar.gz",
+    "within": "/dist-light-nord",
+    "sha256": "1da7757442e9b5d11829a2b592f7403e714fd918569d3a25ca2c573f556c8805",
+    "strip": "graphite-light-nord.png"
+   }
+  ]
+ },
+ {
+  "id": "arc",
+  "title": "Arc",
+  "author": "Yeyushengfan258",
+  "license": "GPL-3.0",
+  "page": "https://github.com/yeyushengfan258",
+  "variants": [
+   {
+    "title": "Midnight",
+    "url": "https://codeload.github.com/yeyushengfan258/ArcMidnight-Cursors/tar.gz/7f7d140a41fc134e72747d1052965b2c308b99de",
+    "name": "7f7d140a41fc.tar.gz",
+    "within": "/dist",
+    "sha256": "12ee515366cc819d628e3a160d3d07417cf1d70e40d705bbfa14e1ed2044d34c",
+    "strip": "arc-midnight.png"
+   },
+   {
+    "title": "Aurora",
+    "url": "https://codeload.github.com/yeyushengfan258/ArcAurora-Cursors/tar.gz/9689e49487818bface315f8cf1d2c4f860f050a7",
+    "name": "9689e4948781.tar.gz",
+    "within": "/dist",
+    "sha256": "f8baa5d94859961feea01945ca5bf2a537b76b8d20cdac160e8952b19eb931b0",
+    "strip": "arc-aurora.png"
+   },
+   {
+    "title": "Starry",
+    "url": "https://codeload.github.com/yeyushengfan258/ArcStarry-Cursors/tar.gz/3473335fdf2ea45ac57375352e5290ce273cba9c",
+    "name": "3473335fdf2e.tar.gz",
+    "within": "/dist",
+    "sha256": "bc4c0866d1d3309047f14072c77aa2131b4fae75274985af11e2b5ec1e44f1d4",
+    "strip": "arc-starry.png"
+   }
+  ]
+ },
+ {
+  "id": "future",
+  "title": "Future",
+  "author": "Yeyushengfan258",
+  "license": "GPL-3.0",
+  "page": "https://github.com/yeyushengfan258/Future-cursors",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://codeload.github.com/yeyushengfan258/Future-cursors/tar.gz/587c14d2f5bd2dc34095a4efbb1a729eb72a1d36",
+    "name": "587c14d2f5bd.tar.gz",
+    "within": "/dist",
+    "sha256": "b3c7db95f9d960c66bdafa0fd1c7d1b2a8c4f8ddc3c4d74363e6ea06d3e70ca3",
+    "strip": "future.png"
+   }
+  ]
+ },
+ {
+  "id": "lyra",
+  "title": "Lyra",
+  "author": "Yeyushengfan258",
+  "license": "GPL-3.0",
+  "page": "https://github.com/yeyushengfan258/Lyra-Cursors",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://codeload.github.com/yeyushengfan258/Lyra-Cursors/tar.gz/c096c54034f95bd35699b3226250e5c5ec015d9a",
+    "name": "c096c54034f9.tar.gz",
+    "within": "/dist",
+    "sha256": "10412c2aaf4f18e167ef2c7752e0e4dfa1391ca2f36747c362169810c176fd50",
+    "strip": "lyra.png"
+   }
+  ]
+ },
+ {
+  "id": "mocu",
+  "title": "Mocu",
+  "author": "Severin Meyer",
+  "license": "CC0-1.0",
+  "page": "https://github.com/sevmeyer/mocu-xcursor",
+  "variants": [
+   {
+    "title": "Black",
+    "url": "https://github.com/sevmeyer/mocu-xcursor/releases/download/1.1/mocu-xcursor-1.1.zip",
+    "name": "mocu-xcursor-1.1.zip",
+    "within": "Mocu-Black-Right",
+    "sha256": "4195502e2afdceb15da16f58ff6fd2f16a9661b91a231406632e6065d45ff1aa",
+    "strip": "mocu-black.png"
+   },
+   {
+    "title": "White",
+    "url": "https://github.com/sevmeyer/mocu-xcursor/releases/download/1.1/mocu-xcursor-1.1.zip",
+    "name": "mocu-xcursor-1.1.zip",
+    "within": "Mocu-White-Right",
+    "sha256": "5d0d0d04f0aa817c61fce531779b4485d9d06b445894698b0e6237fa049fa60f",
+    "strip": "mocu-white.png"
+   }
+  ]
+ },
+ {
+  "id": "frost-ribbon",
+  "title": "Frost Ribbon",
+  "author": "amor-purus",
+  "license": "CC-BY-4.0",
+  "page": "https://github.com/amor-purus/FrostRibbon",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://github.com/amor-purus/FrostRibbon/releases/download/v1.0.0/FrostRibbon-Win11.zip",
+    "name": "FrostRibbon-Win11.zip",
+    "file256": "4bcc9bfe8747ed6365d2eb04459023e905098ff35e1f499ddde5754f82c27389",
+    "strip": "frost-ribbon.png"
+   }
+  ]
+ },
+ {
+  "id": "cthulhu",
+  "title": "Cthulhu",
+  "author": "CYoJkoY",
+  "license": "CC-BY-4.0",
+  "page": "https://github.com/CYoJkoY/CthulhuCursor",
+  "variants": [
+   {
+    "title": "",
+    "url": "https://github.com/CYoJkoY/CthulhuCursor/releases/download/v1.0.0/CthulhuCursor.zip",
+    "name": "CthulhuCursor.zip",
+    "file256": "6fa91fbd57c65815271ea23bb06e4bb594862dbb940c1724a8370876ef4d455a",
+    "strip": "cthulhu.png"
+   }
+  ]
+ },
+ {
+  "id": "banana",
+  "title": "Banana",
+  "author": "Abdulkaiz Khatri",
+  "license": "GPL-3.0",
+  "page": "https://github.com/ful1e5/banana-cursor",
+  "variants": [
+   {
+    "title": "Yellow",
+    "url": "https://github.com/ful1e5/banana-cursor/releases/download/v2.0.0/Banana.tar.xz",
+    "name": "Banana.tar.xz",
+    "within": "Banana",
+    "sha256": "b7e5b9cd940ca2fdbeab9dd2fe447d20197dba2497fc4f7ea5d521975a64893f",
+    "strip": "banana-yellow.png"
+   },
+   {
+    "title": "Green",
+    "url": "https://github.com/ful1e5/banana-cursor/releases/download/v2.0.0/Banana-Green.tar.xz",
+    "name": "Banana-Green.tar.xz",
+    "within": "",
+    "sha256": "d992f635965df3fb448eda90bdcc7bf78c54d4e9a1cc574145863b590f785410",
+    "strip": "banana-green.png"
+   },
+   {
+    "title": "Blue",
+    "url": "https://github.com/ful1e5/banana-cursor/releases/download/v2.0.0/Banana-Blue.tar.xz",
+    "name": "Banana-Blue.tar.xz",
+    "within": "",
+    "sha256": "5342afc73fa73774a4cd0ddaea28c1c4faf813c387fd8d70cf9f22ff30937a24",
+    "strip": "banana-blue.png"
+   },
+   {
+    "title": "Red",
+    "url": "https://github.com/ful1e5/banana-cursor/releases/download/v2.0.0/Banana-Red.tar.xz",
+    "name": "Banana-Red.tar.xz",
+    "within": "",
+    "sha256": "7f2e58060046f88cb437a08f1c89d42898dd9b909f8927cf7f8c23a0a6f7bb9f",
+    "strip": "banana-red.png"
+   }
+  ]
+ }
+]

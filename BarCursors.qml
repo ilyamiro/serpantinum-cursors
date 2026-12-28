@@ -1,0 +1,14 @@
+import QtQuick
+import qs.sdk
+
+BarFace {
+    id: root
+
+    onClicked: root.togglePopup("cursors")
+
+    PluginIcon {
+        text: "󰇀"
+        font.pixelSize: root.s(16)
+        color: plugin.theme.text
+    }
+}
