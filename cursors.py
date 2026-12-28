@@ -2,17 +2,20 @@
 import array
 import configparser
 import hashlib
+import http.client
 import io
 import json
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unicodedata
+import urllib.parse
 import urllib.request
 import zipfile
 import zlib
@@ -245,7 +248,9 @@ def read_png(data):
     if header is None:
         raise ValueError("broken PNG")
     width, height, depth, color, _, _, interlace = header
-    if interlace or not 0 < width <= 1024 or not 0 < height <= 1024 or color not in (0, 2, 3, 4, 6):
+    if max(width, height) > 2048:
+        raise Problem("too_big")
+    if interlace or not width or not height or color not in (0, 2, 3, 4, 6):
         raise ValueError("unsupported PNG")
     channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color]
     stride = (width * channels * depth + 7) // 8
@@ -608,7 +613,7 @@ def find_theme(name):
 
 
 def same_source(one, other):
-    return one is not None and all(one.get(key) == other.get(key) for key in ("from", "variant", "design"))
+    return one is not None and all(one.get(key) == other.get(key) for key in ("from", "variant", "design", "part"))
 
 
 def mark_of(theme):
@@ -857,9 +862,12 @@ def command_paint(design, colors):
 
 def command_tidy(keep):
     kept, removed = mark_of(ICONS / keep), []
-    for theme in ICONS.iterdir() if kept else []:
+    used = [keep, *(index_value(path.parent, "Inherits") for path in default_files())]
+    for theme in ICONS.iterdir() if ICONS.is_dir() else []:
         mark = mark_of(theme)
-        if theme.name != keep and same_source(mark, kept) and (kept.get("design") or mark.get("as") == kept.get("as")):
+        if theme.name in used or not mark:
+            continue
+        if mark.get("design") or kept and same_source(mark, kept) and mark.get("as") == kept.get("as"):
             shutil.rmtree(theme, ignore_errors=True)
             removed.append(theme.name)
     return {"removed": removed}
@@ -1104,7 +1112,7 @@ def take(root, info, title="", within=""):
     several = len(themes) + (0 if themes else len(packs)) > 1
     for theme in themes:
         try:
-            done.append(take_xcursor(theme, info, "" if several else title))
+            done.append(take_xcursor(theme, {**(info or {}), **({"part": str(theme.relative_to(root))} if several else {})}, "" if several else title))
         except (Problem, ValueError, struct.error, OSError) as error:
             problem = error if isinstance(error, Problem) else problem
     if not themes:
@@ -1117,7 +1125,7 @@ def take(root, info, title="", within=""):
                         shutil.copy(file, folder / file.name)
                         files.append(file.name)
             try:
-                done.append(take_windows(folder, files, info, "" if several else title))
+                done.append(take_windows(folder, files, {**(info or {}), **({"part": str(folder.relative_to(root))} if several else {})}, "" if several else title))
             except (Problem, ValueError, struct.error, OSError) as error:
                 problem = error if isinstance(error, Problem) else problem
     if not done:
@@ -1137,10 +1145,15 @@ def command_import(path, title="", info=None):
             copy = Path(work) / clean(path.name)
             size = 0
             for folder, _, files in inside(path):
-                size += sum(os.lstat(folder / file).st_size for file in files)
-                if size > MAX_UNPACKED:
-                    raise Problem("too_big")
-            shutil.copytree(path, copy, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+                into = folder.relative_to(path)
+                for file in files:
+                    if not {"cursors", "hyprcursors"} & set(into.parts) and not file.lower().endswith((".cur", ".ani", ".inf", "index.theme", "manifest.hl")):
+                        continue
+                    size += os.lstat(folder / file).st_size
+                    if size > MAX_UNPACKED:
+                        raise Problem("too_big")
+                    (copy / into).mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(folder / file, copy / into / file, follow_symlinks=False)
             return {"themes": take(Path(work), info, title)}
     if not path.is_file():
         raise Problem("gone")
@@ -1154,7 +1167,7 @@ def command_import(path, title="", info=None):
 def fetch(url, path, limit=200 * 1024 * 1024):
     if not url.startswith("https://"):
         raise Problem("failed", "only https")
-    request = urllib.request.Request(url, headers={"User-Agent": "serpantinum-cursors"})
+    request = urllib.request.Request(urllib.parse.quote(url, safe="/:?&=%#+,;@~!$'()*"), headers={"User-Agent": "serpantinum-cursors"})
     try:
         with urllib.request.urlopen(request, timeout=30) as answer, open(path, "wb") as out:
             size = 0
@@ -1163,7 +1176,7 @@ def fetch(url, path, limit=200 * 1024 * 1024):
                 if size > limit:
                     raise Problem("too_big")
                 out.write(part)
-    except OSError as error:
+    except (OSError, http.client.HTTPException) as error:
         raise Problem("offline", str(error))
 
 
@@ -1178,8 +1191,8 @@ def tree_hash(theme):
 def command_get(request):
     request = json.loads(request)
     with tempfile.TemporaryDirectory(prefix="cursors-") as work:
-        name = clean(request.get("name") or "download.zip")
-        file = Path(work) / name
+        name = Path(request.get("name") or "download.zip").name
+        file = Path(work) / ("download" + Path(name).suffix)
         fetch(request["url"], file)
         if "file256" in request and hashlib.sha256(file.read_bytes()).hexdigest() != request["file256"]:
             raise Problem("changed")
@@ -1371,7 +1384,7 @@ def remember(state):
         "gsettings": {key: gsettings(key) for key in ("cursor-theme", "cursor-size")},
         "gtk": {str(path): {key: ini_get(path, key) for key in ("gtk-cursor-theme-name", "gtk-cursor-theme-size")} for path in gtk_files() if path.exists()},
         "default": {str(path): path.read_text() if path.exists() else None for path in default_files()},
-        "env": {key: os.environ.get(key, "") for key in ("XCURSOR_THEME", "XCURSOR_SIZE")},
+        "env": {key: os.environ.get(key, "") for key in ("XCURSOR_THEME", "XCURSOR_SIZE", "HYPRCURSOR_THEME", "HYPRCURSOR_SIZE")},
     }
     write(state, json.dumps(before, indent=1))
 
@@ -1388,7 +1401,9 @@ def command_apply(compositor, theme, size, state):
     line = compositor_apply(compositor, theme, size, state)
     for path in default_files():
         try:
-            if index_value(path.parent, "Inherits") != theme:
+            if path.parent.is_symlink():
+                skipped.append(str(path))
+            elif index_value(path.parent, "Inherits") != theme:
                 write(path, f"[Icon Theme]\nName=Default\nInherits={theme}\n")
         except OSError:
             skipped.append(str(path))
@@ -1402,7 +1417,8 @@ def command_apply(compositor, theme, size, state):
     run("gsettings", "set", "org.gnome.desktop.interface", "cursor-theme", theme)
     environment(theme, size)
     held = os.environ.get("XCURSOR_THEME", "")
-    return {"skipped": skipped, "line": line, "held": held if held not in ("", "default", theme) else ""}
+    ours = held != json.loads(state.read_text())["env"]["XCURSOR_THEME"]
+    return {"skipped": skipped, "line": line, "held": "" if ours or held in ("", "default", theme) else held}
 
 
 def environment(theme, size):
@@ -1419,6 +1435,8 @@ def command_reset(compositor, state):
     for path, text in before["default"].items():
         path = Path(path)
         try:
+            if path.parent.is_symlink():
+                continue
             if text is not None:
                 write(path, text)
             elif path.exists():
@@ -1439,10 +1457,14 @@ def command_reset(compositor, state):
     theme = before["env"]["XCURSOR_THEME"] or before["gsettings"]["cursor-theme"] or "default"
     size = before["env"]["XCURSOR_SIZE"] or before["gsettings"]["cursor-size"] or "24"
     size = int(size) if size.isdigit() and int(size) else 24
-    if compositor != "niri":
+    if compositor == "hyprland" and before["env"].get("HYPRCURSOR_THEME"):
+        own = before["env"]["HYPRCURSOR_SIZE"]
+        switch(compositor, before["env"]["HYPRCURSOR_THEME"], int(own) if own.isdigit() and int(own) else size)
+    elif compositor != "niri":
         switch(compositor, theme, size)
     environment(theme, size)
     state.unlink()
+    command_tidy(theme)
     return {"theme": theme, "size": size}
 
 
@@ -1462,6 +1484,7 @@ COMMANDS = {
 
 
 def main():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
     try:
         result = COMMANDS[sys.argv[1]](*sys.argv[2:])
     except Problem as problem:

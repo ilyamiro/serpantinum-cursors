@@ -187,11 +187,31 @@ PluginMain {
         };
         if (offer.sha256) request.sha256 = offer.sha256;
         if (offer.file256) request.file256 = offer.file256;
-        bring(["get", JSON.stringify(request)], false);
+        bring(["get", request], false);
+    }
+
+    function renew(request, done) {
+        const id = request.info.from.replace(/^pling-/, "");
+        if (id === request.info.from) {
+            done();
+            return;
+        }
+        plugin.fetch("https://api.pling.com/ocs/v1/content/data/" + id + "?format=json", {}, (status, text, json) => {
+            const fresh = json && Array.isArray(json.data) && json.data.length > 0 ? offer(json.data[0]).variants.find(one => one.name === request.name) : null;
+            if (fresh) request.url = fresh.url;
+            done();
+        });
     }
 
     function bring(args, show) {
-        add("bring", true, done => engine(args, answer => {
+        add("bring", true, done => {
+            if (args[0] === "get") renew(args[1], () => fetched(["get", JSON.stringify(args[1])], show, done));
+            else fetched(args, show, done);
+        });
+    }
+
+    function fetched(args, show, done) {
+        engine(args, answer => {
             if (answer.error) {
                 done(answer);
                 return;
@@ -205,7 +225,7 @@ PluginMain {
                 apply({ "theme": answer.themes[0] });
                 done(null);
             });
-        }));
+        });
     }
 
     function importFile(path) {
@@ -213,7 +233,7 @@ PluginMain {
     }
 
     function remove(theme) {
-        add("remove", false, done => engine(["remove", theme], answer => {
+        add("remove " + theme, false, done => engine(["remove", theme], answer => {
             refresh(() => {
                 if (selected && selected.kind === "theme" && selected.id === theme) selectCurrent();
                 done(answer);
@@ -222,9 +242,11 @@ PluginMain {
     }
 
     function reset() {
+        const before = chosen;
         plugin.setSetting("chosen", null);
         add("apply", false, done => engine(["reset", Shell.Compositor.name, state], answer => {
             if (answer.error) {
+                plugin.setSetting("chosen", before);
                 done(answer);
                 return;
             }
@@ -278,6 +300,7 @@ PluginMain {
         refresh(() => refreshDesigns(() => {
             if (!selected) selectCurrent();
         }));
+        if (tab === "store" && offers.length === 0) find(true);
     }
 
     function selectCurrent() {
@@ -398,7 +421,7 @@ PluginMain {
     function byName(name) {
         const words = name.trim().toLowerCase();
         const same = one => one.id.toLowerCase() === words || one.title.toLowerCase() === words;
-        return designs.find(same) || installed.find(same) || null;
+        return designs.find(same) || installed.find(same) || picks.find(same) || null;
     }
 
     onLoaded: {

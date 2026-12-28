@@ -5,7 +5,7 @@ Pick, recolour and import mouse cursors from the bar of [Serpantinum](https://gi
 - Eight designs that come with it: three made for this plugin, and cursors from Android, Haiku, SerenityOS, Kenney and Graphen, which Linux did not have as a theme or only had in part
 - Five of them take the colors of your shell, and change along with it. Accent, dark, light and your own colors work too
 - 25 recommended cursors in 73 variants, and the whole cursor store of [pling.com](https://www.pling.com/browse?cat=107)
-- Your own files: Linux themes, Windows cursor packs, single `.cur` and `.ani` files, or any `.png`
+- Your own files: Linux themes, Windows cursor packs, single `.cur` and `.ani` files, or a `.png` of up to 2048 pixels
 - The shapes are shown before you choose, moving ones included
 - A button that brings your old cursor back
 
