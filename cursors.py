@@ -2,7 +2,6 @@
 import array
 import configparser
 import hashlib
-import http.client
 import io
 import json
 import os
@@ -15,9 +14,6 @@ import sys
 import tarfile
 import tempfile
 import unicodedata
-import urllib.parse
-import urllib.request
-import zipfile
 import zlib
 from pathlib import Path
 
@@ -221,7 +217,7 @@ def write_png(path, width, height, pixels):
         return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
 
     path = Path(path)
-    temporary = path.with_name(path.name + ".new")
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.new")
     temporary.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
                           + chunk(b"IDAT", zlib.compress(rows, 6)) + chunk(b"IEND", b""))
     temporary.replace(path)
@@ -712,10 +708,27 @@ def command_list(cache):
     return {"themes": sorted(found.values(), key=lambda theme: theme["title"].lower())}
 
 
-def draw_shapes(theme, out, box=64):
+def remembered(out, key, draw):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    key = cache_key(theme)
+    known = out / f"{key}.json"
+    try:
+        answer = json.loads(known.read_text())
+        if all(os.path.exists(shape["file"]) for shape in answer["shapes"]):
+            os.utime(known)
+            return answer
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    answer = draw()
+    write(known, json.dumps(answer))
+    recent = {path.stem for path in sorted(out.glob("*.json"), key=lambda path: path.stat().st_mtime_ns)[-12:]}
+    for old in [*out.glob("*.png"), *out.glob("*.json")]:
+        if old.name[:20] not in recent:
+            old.unlink(missing_ok=True)
+    return answer
+
+
+def draw_shapes(theme, out, key, box=64):
     shapes, seen = [], {}
     for shape in SHOWN:
         file = shape_file(theme, shape)
@@ -733,7 +746,7 @@ def draw_shapes(theme, out, box=64):
         seen[digest] = real
         if len({len(image.pixels) for image in images}) > 1:
             images = images[:1]
-        path = out / f"{key}-{shape}.png"
+        path = Path(out) / f"{key}-{shape}.png"
         if not path.exists():
             bounds = [trim(image) for image in images]
             around = (min(b[0] for b in bounds), min(b[1] for b in bounds), max(b[2] for b in bounds), max(b[3] for b in bounds))
@@ -743,9 +756,6 @@ def draw_shapes(theme, out, box=64):
             write_png(path, box * len(images), box, sheet)
         delays = [image.delay for image in images]
         shapes.append({"shape": shape, "file": str(path), "frames": len(images), "delay": max(16, sum(delays) // len(delays))})
-    for old in out.glob("*.png"):
-        if not old.name.startswith(key):
-            old.unlink(missing_ok=True)
     sizes = sorted({image.nominal for image in read_xcursor(shape_file(theme, "default").read_bytes())})
     return {"shapes": shapes, "sizes": sizes}
 
@@ -754,7 +764,8 @@ def command_shapes(name, out):
     theme = find_theme(name)
     if theme is None:
         raise Problem("gone")
-    return draw_shapes(theme, out)
+    key = cache_key(theme)
+    return remembered(out, key, lambda: draw_shapes(theme, out, key))
 
 
 def color(text):
@@ -780,12 +791,20 @@ class Paint(dict):
         return value
 
 
-def bundle(design):
+def design_key(path, colors):
+    return hashlib.sha256(f"{path.name[:-7]}|{path.stat().st_mtime_ns}|{path.stat().st_size}|{colors}".encode()).hexdigest()[:20]
+
+
+def design_file(design):
     path = HERE / "themes" / f"{clean(design)}.tar.xz"
     if not path.is_file():
         raise Problem("gone")
+    return path
+
+
+def bundle(design):
     files, links = {}, {}
-    with tarfile.open(path) as archive:
+    with tarfile.open(design_file(design)) as archive:
         for member in archive:
             if member.issym():
                 links[member.name] = member.linkname
@@ -815,23 +834,34 @@ def command_designs(cache, colors):
     out, used = [], set()
     for path in sorted((HERE / "themes").glob("*.tar.xz")):
         design = path.name[:-7]
-        strip = cache / (hashlib.sha256(f"{design}|{path.stat().st_mtime_ns}|{path.stat().st_size}|{colors}".encode()).hexdigest()[:20] + ".png")
-        info, files, links = bundle(design)
-        if not strip.exists():
+        strip = cache / f"{design_key(path, colors)}.png"
+        known = strip.with_suffix(".json")
+        try:
+            info = json.loads(known.read_text()) if strip.exists() else None
+        except (OSError, ValueError):
+            info = None
+        if not isinstance(info, dict):
+            info, files, links = bundle(design)
             paint = painter(info, colors)[1]
             sheet = array.array("I", bytes(64 * 64 * len(STRIP) * 4))
             for column, shape in enumerate(STRIP):
                 put(sheet, 64 * len(STRIP), column * 64, 0, 64, painted(files[links.get(shape, shape)], paint, 48)[0])
             write_png(strip, 64 * len(STRIP), 64, sheet)
-        used.add(strip.name)
+            write(known, json.dumps(info))
+        used |= {strip.name, known.name}
         out.append({"id": design, "strip": str(strip), **info})
-    for old in cache.glob("*.png"):
+    for old in [*cache.glob("*.png"), *cache.glob("*.json")]:
         if old.name not in used:
             old.unlink(missing_ok=True)
     return {"designs": sorted(out, key=lambda one: one["order"])}
 
 
 def command_preview(design, colors, out):
+    key = design_key(design_file(design), colors)
+    return remembered(out, key, lambda: draw_design(design, colors, out, key))
+
+
+def draw_design(design, colors, out, key):
     info, files, links = bundle(design)
     paint = painter(info, colors)[1]
     with tempfile.TemporaryDirectory(prefix="cursors-") as work:
@@ -843,7 +873,7 @@ def command_preview(design, colors, out):
                 (folder / file).write_bytes(write_xcursor(painted(files[file], paint, 48)))
             if file != shape:
                 os.symlink(file, folder / shape)
-        return {**draw_shapes(work, out), "sizes": list(SIZES)}
+        return {**draw_shapes(work, out, key), "sizes": list(SIZES)}
 
 
 def command_paint(design, colors):
@@ -874,6 +904,7 @@ def command_tidy(keep):
 
 
 def unpack(path, into):
+    import zipfile
     path, into = Path(path), Path(into)
     total = count = 0
 
@@ -1165,6 +1196,9 @@ def command_import(path, title="", info=None):
 
 
 def fetch(url, path, limit=200 * 1024 * 1024):
+    import http.client
+    import urllib.parse
+    import urllib.request
     if not url.startswith("https://"):
         raise Problem("failed", "only https")
     request = urllib.request.Request(urllib.parse.quote(url, safe="/:?&=%#+,;@~!$'()*"), headers={"User-Agent": "serpantinum-cursors"})

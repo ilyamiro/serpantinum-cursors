@@ -148,6 +148,7 @@ PluginCard {
                                 width: picture.width * cell.modelData.frames
                                 height: picture.height
                                 source: "file://" + cell.modelData.file
+                                asynchronous: true
                                 mipmap: true
                             }
 

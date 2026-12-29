@@ -44,6 +44,9 @@ PluginMain {
     property var running: null
     property bool drawing: false
     property bool redraw: false
+    property bool painting: false
+    property bool paintAgain: false
+    property var painted: []
     property string problem: ""
     property string hint: ""
     property string line: ""
@@ -80,6 +83,10 @@ PluginMain {
             done(answer);
         });
         if (!started) done({ "error": "blocked", "detail": "" });
+    }
+
+    function differ(one, other) {
+        return JSON.stringify(one) !== JSON.stringify(other);
     }
 
     function add(name, slow, work) {
@@ -282,24 +289,47 @@ PluginMain {
 
     function refresh(done) {
         engine(["list", plugin.cacheDir + "/themes"], answer => {
-            if (answer.themes) themes = answer.themes;
-            else fail(answer);
+            if (!answer.themes) fail(answer);
+            else if (differ(answer.themes, themes)) themes = answer.themes;
             if (done) done();
         });
     }
 
     function refreshDesigns(done) {
+        if (done) painted = painted.concat([done]);
+        if (painting) {
+            paintAgain = true;
+            return;
+        }
+        painting = true;
+        paintAgain = false;
         engine(["designs", plugin.cacheDir + "/designs", paint], answer => {
-            if (answer.designs) designs = answer.designs.map(one => Object.assign({ "kind": "design", "variants": [] }, one));
-            if (selected && selected.kind === "design") selected = designs.find(one => one.id === selected.id) || null;
-            if (done) done();
+            painting = false;
+            if (paintAgain) {
+                refreshDesigns();
+                return;
+            }
+            const fresh = (answer.designs || []).map(one => Object.assign({ "kind": "design", "variants": [] }, one));
+            if (answer.designs && differ(fresh, designs)) {
+                designs = fresh;
+                if (selected && selected.kind === "design") selected = designs.find(one => one.id === selected.id) || null;
+            }
+            const waiting = painted;
+            painted = [];
+            waiting.forEach(call => call());
         });
     }
 
     function open() {
-        refresh(() => refreshDesigns(() => {
-            if (!selected) selectCurrent();
-        }));
+        if (!selected && designs.length > 0) selectCurrent();
+        let waiting = 2;
+        const done = () => {
+            waiting--;
+            if (waiting === 0 && !selected) selectCurrent();
+        };
+        refresh(done);
+        refreshDesigns(done);
+        draw();
         if (tab === "store" && offers.length === 0) find(true);
     }
 
@@ -328,7 +358,7 @@ PluginMain {
         engine(theme ? ["shapes", theme.id, folder] : ["preview", one.id, paint, folder], answer => {
             drawing = false;
             if (redraw) draw();
-            else if (selected === one) shapes = answer.shapes || [];
+            else if (selected === one && differ(answer.shapes || [], shapes)) shapes = answer.shapes || [];
         });
     }
 
@@ -434,6 +464,8 @@ PluginMain {
             current = answer.theme;
             if (!chosen && plugin.setting("size", 0) === 0) plugin.setSetting("size", answer.size);
         });
+        refresh();
+        refreshDesigns();
     }
     onAllowedChanged: if (ready && allowed) put()
     onPaintChanged: {
