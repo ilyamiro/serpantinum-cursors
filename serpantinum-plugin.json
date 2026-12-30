@@ -20,6 +20,9 @@
     "popups": [
       { "id": "cursors", "file": "CursorsPopup.qml", "width": 1000, "height": 620 }
     ],
+    "launcher": [
+      { "id": "open", "name": "@name", "file": "LauncherEntry.qml", "global": true }
+    ],
     "menuItems": [
       { "id": "cursors", "name": "@name", "icon": "󰇀", "action": { "popup": "cursors" } }
     ]

@@ -17,7 +17,7 @@ Pick, recolour and import mouse cursors from the bar of [Serpantinum](https://gi
 serpantinum plugin install serpantinum.cursors
 ```
 
-Add **Cursors** to the bar and click it, or open it from the menu of the shell. It needs `python3`, and nothing else.
+Add **Cursors** to the bar and click it, or open it from the launcher or the menu of the shell. It needs `python3`, and nothing else.
 
 ## Importing
 
