@@ -12,6 +12,20 @@
   "icon": "󰇀",
   "i18n": "i18n",
   "permissions": ["exec", "network"],
+  "programs": [
+    "python3",
+    { "name": "hyprctl", "optional": true },
+    { "name": "swaymsg", "optional": true },
+    { "name": "niri", "optional": true },
+    { "name": "mmsg", "optional": true },
+    { "name": "umbriel", "optional": true },
+    { "name": "gsettings", "optional": true },
+    { "name": "dbus-update-activation-environment", "optional": true },
+    { "name": "bsdtar", "optional": true },
+    { "name": "7z", "optional": true },
+    { "name": "7zz", "optional": true },
+    { "name": "wl-copy", "optional": true }
+  ],
   "main": "Main.qml",
   "contributes": {
     "barModules": [
